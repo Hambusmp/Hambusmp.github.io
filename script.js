@@ -1,7 +1,7 @@
 
 /* SERVER SETTINGS */
 
-const serverAddress = "Hambusmp.gameshare.pl:25955";
+const serverAddress = "45.11.18.121:25955";
 const serverVersion = "1.21.11";
 
 
@@ -9,7 +9,7 @@ const serverVersion = "1.21.11";
 
 function copyIP() {
 
-    const ip = "Hambusmp.gameshare.pl:25955";
+    const ip = "Hambusmp.gameshare.pl";
 
     navigator.clipboard.writeText(ip)
 
