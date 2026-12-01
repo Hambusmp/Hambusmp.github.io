@@ -1,0 +1,295 @@
+
+/* GENERAL */
+
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #101510;
+    color: white;
+    font-family: system-ui, Arial, sans-serif;
+    margin: 0;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 8%;
+    background-color: #172117;
+    border-bottom: 1px solid #334333;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    color: white;
+    margin: 0;
+}
+
+.logo span {
+    color: #7CFC00;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #7CFC00;
+}
+
+
+/* HOME SECTION */
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 8%;
+    min-height: 500px;
+}
+
+.text {
+    width: 55%;
+}
+
+.text h1 {
+    font-size: 60px;
+    color: #7CFC00;
+    margin-bottom: 20px;
+}
+
+.text p {
+    font-size: 22px;
+    color: #dddddd;
+    line-height: 1.6;
+}
+
+strong {
+    color: #7CFC00;
+}
+
+
+/* IMAGE */
+
+.slika {
+    width: 45%;
+    max-width: 600px;
+    height: auto;
+    border-radius: 20px;
+    border: 2px solid #477A35;
+    box-shadow: 0 0 25px #263f20;
+}
+
+
+/* BUTTONS */
+
+.main-button {
+    background-color: #7CFC00;
+    color: #101510;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background-color: #5dbd00;
+    transform: translateY(-3px);
+}
+
+
+/* SERVER STATUS */
+
+.server-status {
+    background-color: #1b261b;
+    border: 1px solid #477A35;
+    border-radius: 15px;
+    padding: 25px;
+    margin: 30px 8%;
+    text-align: center;
+}
+
+.server-status h2 {
+    color: #7CFC00;
+    font-size: 35px;
+}
+
+.server-status p {
+    font-size: 20px;
+    color: #dddddd;
+}
+
+.edition {
+    font-size: 30px !important;
+    font-weight: bold;
+    color: #7CFC00 !important;
+}
+
+.server-ip {
+    color: #aaaaaa !important;
+    font-size: 16px !important;
+}
+
+
+/* RULES */
+
+.rules-section {
+    padding: 60px 8%;
+}
+
+.rules-section h1 {
+    text-align: center;
+    font-size: 55px;
+    color: #7CFC00;
+    margin-bottom: 40px;
+}
+
+.rule {
+    background-color: #1b261b;
+    border: 1px solid #334333;
+    border-radius: 12px;
+    padding: 15px 25px;
+    margin: 15px 0;
+    transition: 0.3s;
+}
+
+.rule:hover {
+    border-color: #7CFC00;
+    transform: translateX(5px);
+}
+
+.rule h3 {
+    color: #7CFC00;
+    font-size: 22px;
+}
+
+.rule p {
+    color: #cccccc;
+    font-size: 17px;
+}
+
+
+/* DISCORD */
+
+.discord-section {
+    text-align: center;
+    padding: 70px 20px;
+    background-color: #172117;
+}
+
+.discord-section h1 {
+    color: #7CFC00;
+    font-size: 40px;
+}
+
+.discord-section p {
+    color: #dddddd;
+    font-size: 18px;
+}
+
+.discord-button {
+    display: inline-block;
+    background-color: #5865F2;
+    color: white;
+    padding: 15px 35px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.discord-button:hover {
+    background-color: #4752c4;
+    transform: translateY(-3px);
+}
+
+.discord-widget {
+    display: flex;
+    justify-content: center;
+    margin-top: 35px;
+}
+
+.discord-widget iframe {
+    max-width: 100%;
+    border-radius: 12px;
+    border: 1px solid #334333;
+}
+
+
+/* FOOTER */
+
+footer {
+    background-color: #0b100b;
+    text-align: center;
+    padding: 20px;
+    color: #888888;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text {
+        width: 100%;
+    }
+
+    .text h1 {
+        font-size: 40px;
+    }
+
+    .slika {
+        width: 100%;
+    }
+
+    .rules-section h1 {
+        font-size: 40px;
+    }
+
+    .discord-section h1 {
+        font-size: 32px;
+    }
+
+}
