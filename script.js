@@ -1,88 +1,63 @@
 
-/* SERVER SETTINGS */
-
 const serverAddress = "45.11.18.121:25955";
-const serverVersion = "1.21.11";
-
-
-/* COPY IP */
-
-function copyIP() {
-
-    const ip = "Hambusmp.gameshare.pl";
-
-    navigator.clipboard.writeText(ip)
-
-        .then(() => {
-            alert("Server IP copied!");
-        })
-
-        .catch(() => {
-            alert("Could not copy IP. Please copy manually: " + ip);
-        });
-
-}
-
-
-/* SERVER STATUS */
+const apiUrl = `https://api.mcsrvstat.us/3/${serverAddress}`;
 
 async function updateServerStatus() {
-
     const statusText = document.getElementById("status-text");
     const playerCount = document.getElementById("player-count");
-    const versionText = document.getElementById("server-version");
+    const versionElement = document.getElementById("server-version");
+    const ipElement = document.getElementById("server-ip");
 
     try {
-
-        const response = await fetch(
-            `https://api.mcsrvstat.us/3/${encodeURIComponent(serverAddress)}`
-        );
+        const response = await fetch(apiUrl);
 
         if (!response.ok) {
-            throw new Error("API request failed");
+            throw new Error(`API error: ${response.status}`);
         }
 
         const data = await response.json();
 
         if (data.online) {
+            statusText.textContent = "Online";
+            statusText.style.color = "#7CFC00";
 
-            statusText.textContent = "🟢 Online";
+            const onlinePlayers = data.players?.online;
+            const maxPlayers = data.players?.max;
 
-            playerCount.textContent =
-                `Players: ${data.players.online}/${data.players.max}`;
+            if (
+                typeof onlinePlayers === "number" &&
+                typeof maxPlayers === "number"
+            ) {
+                playerCount.textContent =
+                    `${onlinePlayers}/${maxPlayers}`;
+            } else {
+                playerCount.textContent = "Unavailable";
+            }
 
-            versionText.textContent =
-                "Version: " + serverVersion;
-
+            versionElement.textContent = data.version || "Unknown";
         } else {
-
-            statusText.textContent = "🔴 Offline";
-
-            playerCount.textContent = "Players: 0/0";
-
-            versionText.textContent =
-                "Version: " + serverVersion;
-
+            statusText.textContent = "Offline";
+            statusText.style.color = "#ff4444";
+            playerCount.textContent = "--/--";
+            versionElement.textContent = "Unknown";
         }
 
+        ipElement.textContent = serverAddress;
+
     } catch (error) {
+        console.error("Server status error:", error);
 
-        statusText.textContent = "⚪ Status unavailable";
-
-        playerCount.textContent = "Players: --/--";
-
-        versionText.textContent =
-            "Version: " + serverVersion;
-
-        console.error("Could not check server:", error);
-
+        statusText.textContent = "Status unavailable";
+        statusText.style.color = "#ffaa00";
+        playerCount.textContent = "--/--";
     }
-
 }
 
-
-/* RUN STATUS CHECK */
+function copyIP() {
+    navigator.clipboard.writeText(serverAddress)
+        .then(() => alert("Server IP copied!"))
+        .catch(() => alert("Copy failed. IP: " + serverAddress));
+}
 
 updateServerStatus();
-
-setInterval(updateServerStatus, 5 * 60 * 1000);
+setInterval(updateServerStatus, 60000);
