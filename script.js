@@ -5,7 +5,7 @@
 const serverAddress = "45.11.18.121:25955";
 
 // Address displayed on the website and copied by the button
-const displayAddress = "Hambusmp.gameshare.pl:25955";
+const displayAddress = "Hambusmp.gameshare.pl";
 
 // Minecraft server status API
 const apiUrl = `https://api.mcsrvstat.us/3/${encodeURIComponent(serverAddress)}`;
