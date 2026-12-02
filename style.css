@@ -337,25 +337,119 @@ footer p {
     pointer-events: none;
 }
 
-/* =========================
-   HAMBUSSMP MODPACK DOWNLOAD
-========================= */
+/* =================================
+   HAMBUSMP DOWNLOAD PAGE
+================================= */
 
-#modpack {
-    text-align: center;
-    padding: 70px 20px;
-    max-width: 900px;
-    margin: 0 auto;
+.download-page {
+    background: #0e150f;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    margin: 0;
 }
 
-#modpack h2 {
-    font-size: 32px;
+
+/* HEADER */
+
+.download-header {
+    width: 100%;
+    background: #172419;
+    border-bottom: 1px solid #304a32;
+}
+
+.download-header-inner {
+    max-width: 1480px;
+    width: calc(100% - 48px);
+    min-height: 58px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+
+/* LOGO */
+
+.download-logo {
+    color: white;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.download-logo span {
     color: #7CFC00;
+}
+
+
+/* NAVIGATION */
+
+.download-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.download-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.download-nav a:hover,
+.download-nav a.active {
+    color: #7CFC00;
+}
+
+
+/* DOWNLOAD MAIN */
+
+.download-main {
+    max-width: 1480px;
+    width: calc(100% - 48px);
+    margin: auto;
+    padding: 65px 0 100px;
+
+    display: flex;
+    justify-content: center;
+}
+
+
+/* DOWNLOAD CARD */
+
+.download-card {
+    width: 100%;
+    max-width: 760px;
+
+    background: #19291d;
+    border: 1px solid #396b33;
+    border-radius: 16px;
+
+    padding: 55px 30px;
+    text-align: center;
+}
+
+
+/* TITLE */
+
+.download-card h1 {
+    color: #7CFC00;
+    font-size: 36px;
     margin-bottom: 15px;
 }
 
-#modpack p {
-    color: #ccc;
+
+/* DESCRIPTION */
+
+.download-description {
+    color: #ddd;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 
@@ -365,25 +459,29 @@ footer p {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 20px;
+    gap: 18px;
     flex-wrap: wrap;
-    margin: 30px 0;
+    margin: 35px 0;
 }
 
 .launcher-option {
     display: flex;
     align-items: center;
     gap: 10px;
+
     padding: 17px 30px;
+
     border: 2px solid #7CFC00;
     border-radius: 10px;
+
     color: white;
     cursor: pointer;
-    transition: 0.3s;
+
+    transition: 0.25s;
 }
 
 .launcher-option:hover {
-    background: #245c2e;
+    background: #214629;
 }
 
 .launcher-option:has(input:checked) {
@@ -397,9 +495,10 @@ footer p {
 }
 
 
-/* VERSION */
+/* MINECRAFT VERSION */
 
 .modpack-version {
+    color: #ddd;
     margin: 25px 0;
     font-size: 16px;
 }
@@ -413,19 +512,23 @@ footer p {
 
 .download-btn {
     padding: 16px 38px;
+
     background: #7CFC00;
-    color: #111;
+    color: #101510;
+
     border: none;
-    border-radius: 10px;
-    font-size: 17px;
+    border-radius: 9px;
+
+    font-size: 16px;
     font-weight: bold;
+
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.25s;
 }
 
 .download-btn:hover {
     background: #a2ff4d;
-    transform: scale(1.05);
+    transform: translateY(-2px);
     box-shadow: 0 0 20px #7CFC00;
 }
 
@@ -435,4 +538,30 @@ footer p {
 #download-message {
     margin-top: 20px;
     color: #7CFC00;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .download-header-inner {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .download-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .download-card {
+        padding: 35px 18px;
+    }
+
+    .download-card h1 {
+        font-size: 28px;
+    }
+
 }
