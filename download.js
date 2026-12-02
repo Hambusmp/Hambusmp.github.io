@@ -1,5 +1,5 @@
 
-// HAMBUSSMP MODPACK DOWNLOAD
+// HAMBUSMP MODPACK DOWNLOAD
 
 function downloadModpack() {
 
@@ -14,7 +14,6 @@ function downloadModpack() {
         return;
     }
 
-
     // MODPACK FILES
 
     const files = {
@@ -25,16 +24,13 @@ function downloadModpack() {
 
     };
 
-
     const file = files[selectedLauncher.value];
-
 
     // CREATE DOWNLOAD LINK
 
     const link = document.createElement("a");
 
     link.href = file;
-
     link.download = file.split("/").pop();
 
     document.body.appendChild(link);
@@ -42,7 +38,6 @@ function downloadModpack() {
     link.click();
 
     link.remove();
-
 
     message.textContent = "Your HambuSmp download should start now!";
 
