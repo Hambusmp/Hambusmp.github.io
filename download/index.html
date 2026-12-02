@@ -3,91 +3,116 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>HambuSmp | Download</title>
 
     <link rel="stylesheet" href="/style.css">
-
 </head>
 
-<body>
+<body class="download-page">
 
-    <!-- NAVIGATION -->
+    <!-- HEADER -->
 
-    <nav class="navbar">
+    <header class="download-header">
 
-        <a href="/">HOME</a>
-        <a href="/#status">STATUS</a>
-        <a href="/#rules">RULES</a>
-        <a href="/#discord">DISCORD</a>
-        <a href="/download/">DOWNLOAD</a>
+        <div class="download-header-inner">
 
-    </nav>
+            <a href="/" class="download-logo">
+                Hambu<span>Smp</span>
+            </a>
 
+            <nav class="download-nav">
 
-    <!-- MODPACK DOWNLOAD -->
+                <a href="/">Home</a>
+                <a href="/#status">Status</a>
+                <a href="/#rules">Rules</a>
+                <a href="/download/" class="active">Download</a>
+                <a href="/#discord">Discord</a>
 
-    <section id="modpack">
-
-        <h2>HAMBUSSMP MODPACK</h2>
-
-        <p>Choose your preferred launcher:</p>
-
-
-        <div class="launcher-options">
-
-            <label class="launcher-option">
-
-                <input
-                    type="radio"
-                    name="launcher"
-                    value="curseforge"
-                    checked
-                >
-
-                <span>CurseForge</span>
-
-            </label>
-
-
-            <label class="launcher-option">
-
-                <input
-                    type="radio"
-                    name="launcher"
-                    value="modrinth"
-                >
-
-                <span>Modrinth</span>
-
-            </label>
+            </nav>
 
         </div>
 
-
-        <p class="modpack-version">
-            Minecraft Version: <strong>1.21.11</strong>
-        </p>
+    </header>
 
 
-        <button
-            type="button"
-            onclick="downloadModpack()"
-            class="download-btn"
-        >
-            DOWNLOAD MODPACK
-        </button>
+    <!-- DOWNLOAD SECTION -->
+
+    <main class="download-main">
+
+        <div class="download-card">
+
+            <h1>HambuSmp Modpack</h1>
+
+            <p class="download-description">
+                Choose your preferred launcher to download
+                the official HambuSmp modpack.
+            </p>
 
 
-        <p id="download-message"></p>
+            <!-- LAUNCHER SELECTION -->
 
-    </section>
+            <div class="launcher-options">
+
+                <label class="launcher-option">
+
+                    <input
+                        type="radio"
+                        name="launcher"
+                        value="curseforge"
+                        checked
+                    >
+
+                    <span>CurseForge</span>
+
+                </label>
+
+
+                <label class="launcher-option">
+
+                    <input
+                        type="radio"
+                        name="launcher"
+                        value="modrinth"
+                    >
+
+                    <span>Modrinth</span>
+
+                </label>
+
+            </div>
+
+
+            <!-- VERSION -->
+
+            <p class="modpack-version">
+                Minecraft Version:
+                <strong>1.21.11</strong>
+            </p>
+
+
+            <!-- DOWNLOAD BUTTON -->
+
+            <button
+                type="button"
+                onclick="downloadModpack()"
+                class="download-btn"
+            >
+                <span>DOWNLOAD MODPACK</span>
+            </button>
+
+
+            <p id="download-message"></p>
+
+        </div>
+
+    </main>
 
 
     <script src="/download.js"></script>
 
 </body>
 </html>
+
