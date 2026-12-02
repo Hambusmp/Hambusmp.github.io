@@ -336,3 +336,103 @@ footer p {
     letter-spacing: 3px;
     pointer-events: none;
 }
+
+/* =========================
+   HAMBUSSMP MODPACK DOWNLOAD
+========================= */
+
+#modpack {
+    text-align: center;
+    padding: 70px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+#modpack h2 {
+    font-size: 32px;
+    color: #7CFC00;
+    margin-bottom: 15px;
+}
+
+#modpack p {
+    color: #ccc;
+}
+
+
+/* LAUNCHER OPTIONS */
+
+.launcher-options {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.launcher-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 17px 30px;
+    border: 2px solid #7CFC00;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.launcher-option:hover {
+    background: #245c2e;
+}
+
+.launcher-option:has(input:checked) {
+    background: #7CFC00;
+    color: #111;
+}
+
+.launcher-option input {
+    accent-color: #7CFC00;
+    cursor: pointer;
+}
+
+
+/* VERSION */
+
+.modpack-version {
+    margin: 25px 0;
+    font-size: 16px;
+}
+
+.modpack-version strong {
+    color: #7CFC00;
+}
+
+
+/* DOWNLOAD BUTTON */
+
+.download-btn {
+    padding: 16px 38px;
+    background: #7CFC00;
+    color: #111;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.download-btn:hover {
+    background: #a2ff4d;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #7CFC00;
+}
+
+
+/* DOWNLOAD MESSAGE */
+
+#download-message {
+    margin-top: 20px;
+    color: #7CFC00;
+}
