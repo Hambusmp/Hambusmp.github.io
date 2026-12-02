@@ -1,13 +1,11 @@
 
 // HAMBUSSMP SERVER SETTINGS
 
-// Original IP used only for checking server status
-const serverAddress = "45.11.18.121:25955";
-
-// Address displayed on the website and copied by the button
 const displayAddress = "Hambusmp.gameshare.pl";
 
-// Minecraft server status API
+// Use the actual domain players enter in Minecraft
+const serverAddress = displayAddress;
+
 const apiUrl = `https://api.mcsrvstat.us/3/${encodeURIComponent(serverAddress)}`;
 
 
@@ -19,17 +17,17 @@ async function updateServerStatus() {
     const versionElement = document.getElementById("server-version");
     const ipElement = document.getElementById("server-ip");
 
-    // Check if all required HTML elements exist
     if (!statusText || !playerCount || !versionElement || !ipElement) {
         console.error("Server status HTML elements are missing!");
         return;
     }
 
-    // Always display the domain, never the numerical IP
     ipElement.textContent = displayAddress;
 
     try {
-        const response = await fetch(apiUrl);
+        const response = await fetch(apiUrl, {
+            cache: "no-store"
+        });
 
         if (!response.ok) {
             throw new Error(`API error: ${response.status}`);
@@ -37,13 +35,13 @@ async function updateServerStatus() {
 
         const data = await response.json();
 
-        if (data.online === true) {
+        // Show full API response in browser console for debugging
+        console.log("HambusSMP API response:", data);
 
-            // SERVER ONLINE
+        if (data.online === true) {
             statusText.textContent = "Online";
             statusText.style.color = "#7CFC00";
 
-            // Get actual player count and maximum slots from the server
             const onlinePlayers = data.players?.online;
             const maxPlayers = data.players?.max;
 
@@ -57,13 +55,10 @@ async function updateServerStatus() {
                 playerCount.textContent = "Players: Unavailable";
             }
 
-            // Get actual Minecraft version
             versionElement.textContent =
                 `Version: ${data.version || "Unknown"}`;
 
         } else {
-
-            // SERVER OFFLINE
             statusText.textContent = "Offline";
             statusText.style.color = "#ff4444";
 
@@ -72,8 +67,6 @@ async function updateServerStatus() {
         }
 
     } catch (error) {
-
-        // API ERROR
         console.error("Server status error:", error);
 
         statusText.textContent = "Status unavailable";
@@ -89,18 +82,14 @@ async function updateServerStatus() {
 
 async function copyIP() {
     try {
-        // Try modern clipboard API
         if (!navigator.clipboard || !window.isSecureContext) {
             throw new Error("Clipboard API unavailable");
         }
 
         await navigator.clipboard.writeText(displayAddress);
-
         alert("HambusSMP IP copied!");
 
     } catch (error) {
-
-        // Fallback for browsers without Clipboard API
         const textarea = document.createElement("textarea");
 
         textarea.value = displayAddress;
@@ -111,7 +100,6 @@ async function copyIP() {
         textarea.select();
 
         const copied = document.execCommand("copy");
-
         textarea.remove();
 
         if (copied) {
@@ -128,6 +116,6 @@ async function copyIP() {
 updateServerStatus();
 
 
-// REFRESH STATUS EVERY 60 SECONDS
+// REFRESH EVERY 5 MINUTES
 
-setInterval(updateServerStatus, 60000);
+setInterval(updateServerStatus, 5 * 60 * 1000);
